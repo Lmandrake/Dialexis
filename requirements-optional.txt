@@ -1,0 +1,39 @@
+# Dialexis — OPTIONAL dependencies.
+#
+# The deterministic core (commit / reconcile / validate / resolve / entity / the audit
+# family) is deliberately STDLIB-ONLY and must stay that way: it is the layer that
+# enforces postconditions, and it has to run anywhere with a bare python3.
+#
+# Everything below is optional. Each one only widens what web retrieval (done by Fetcher,
+# imported in-process from FETCHER_DIR, default ~/dev/Fetcher) can reach, or what the
+# test suite can run. Fetcher itself is required for web_fetch/web_search. Nothing here is required to read or mutate the graph.
+#
+# Install (Homebrew python is PEP 668 "externally managed", hence the flag):
+#     python3 -m pip install --break-system-packages -r requirements-optional.txt
+#     python3 -m playwright install chromium      # browser binary, ~150MB, separate step
+#
+# Verify what is actually live:
+#     python3 run.py doctor
+#
+# WHY THIS FILE EXISTS: each of these degrades SILENTLY into a misleading symptom, so an
+# absent dependency gets misdiagnosed as an unreachable source. That has cost real time.
+
+# JS-rendered page fetching (web_fetch.py --render, and auto-detect on thin 200s).
+# Without it: JS pages return HTTP 200 with an empty body, which reads as "the site
+# blocked us". Most agency.example article pages and nas.agency.example project pages are JS-rendered.
+# NOTE: the pip package alone is not enough — you also need `playwright install chromium`.
+playwright
+
+# PDF text extraction (web_fetch.py on any application/pdf response, or any body whose
+# magic bytes start %PDF-). Without it: PDFs decode as mojibake, go through the HTML
+# parser, and yield garbage or a bare <title>, which reads as "the fetch failed".
+# Papers are a primary Dialexis source, so this matters more than it looks.
+pypdf
+
+# Fetcher's browser TLS/HTTP2 fingerprints (gets past many 403s) and brotli decoding.
+curl_cffi
+brotli
+
+# The full test suite. tests/smoke_test.py runs standalone under plain python3, but
+# tests/test_index_store.py and others import pytest and cannot run without it.
+pytest

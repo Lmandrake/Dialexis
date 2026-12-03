@@ -1,5 +1,10 @@
 # DIALEXIS v2.0 — LLM Agent Instructions
 
+🔴 **`github.com/Lmandrake/Dialexis` is PUBLIC and is built from this checkout** by
+`~/dev/Lodestar/bin/publish.py` against a private manifest,
+which ships this file while excluding every real entity under `graph/`. **An edit here can reach
+the open web.** No names, mail subjects, employer project titles or quotes of real people.
+
 Dialexis is a personal knowledge base where **markdown entity files in `graph/`
 ARE the database**, an LLM is the semantic runtime, and stdlib-only Python enforces
 deterministic postconditions. **The Claude session IS the runtime** — there is no server or
